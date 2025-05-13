@@ -14,7 +14,7 @@ library(seminr)
 # Specify measurement model
 mm <- constructs(
   composite("CB", multi_items("CB", c(2, 5))),
-  composite("AB", multi_items("AB", c(1, 3))),  # Use c() to specify a range
+  composite("AB", multi_items("AB", c(1, 3))),  
   composite("OS", multi_items("OS", c(1, 3, 4))),
   composite("SE", multi_items("SE", c(1, 3, 4))),
   composite("BI", multi_items("BI", c(1, 2, 4, 5))))
@@ -63,20 +63,12 @@ sum_boot_pls_model <- summary(boot_pls_model, alpha = 0.10)
 sum_boot_pls_model$bootstrapped_paths
 plot(pls_model)
 
-# creating dummy variable for age & gender
-library(dplyr)
-final_data <- final_data %>%
-  filter(Sex %in% c(1, 2)) %>%
-  mutate(
-    sex_male = ifelse(Sex == 1, 1, 0))
 
-#data$Low_Driving_Exp <- ifelse(final_data$Driving_Exp %in% c(1, 2), 1, 0)
-
-
-# define dummy variables in measurement model
+# SEM model with moderation analysis
+# Define dummy variables in measurement model
 mm1 <- constructs(
   composite("CB", multi_items("CB", c(2, 5))),
-  composite("AB", multi_items("AB", c(1, 3))),  # Use c() to specify a range
+  composite("AB", multi_items("AB", c(1, 3))),  
   composite("OS", multi_items("OS", c(1, 3, 4))),
   composite("SE", multi_items("SE", c(1, 3, 4))),
   composite("BI", multi_items("BI", c(1, 2, 4, 5))),
@@ -125,4 +117,3 @@ summary(pls_model1)$validity$vif_items
 summary(pls_model1)$validity$fl_criteria
 summary(pls_model1)$validity$cross_loadings
 
-packageVersion("seminr")  # Or whatever package you're using for PLS-SEM
